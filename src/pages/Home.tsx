@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   motion, useScroll, useTransform, useSpring,
@@ -105,6 +105,15 @@ export default function Home() {
   const featRef      = useRef<HTMLElement>(null);
   const statementRef = useRef<HTMLElement>(null);
   const catsRef      = useRef<HTMLDivElement>(null);
+  const videoRef     = useRef<HTMLVideoElement>(null);
+
+  // Fuerza autoplay: el atributo `muted` de React no siempre llega al DOM
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => { /* bloqueado por política del navegador */ });
+  }, []);
 
   const { scrollYProgress: heroP } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const { scrollYProgress: stmtP } = useScroll({ target: statementRef, offset: ['start end', 'end start'] });
@@ -134,8 +143,12 @@ export default function Home() {
           {/* ── 1. HERO — Video ───────────────────────────────── */}
           <section ref={heroRef} className="relative h-screen overflow-hidden flex flex-col justify-center items-center text-center">
             <motion.div className="absolute inset-0 scale-110" style={{ y: heroImgY }}>
-              <video autoPlay muted loop playsInline className="w-full h-full object-cover"
-                poster="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=85&fit=crop">
+              <video
+                ref={videoRef}
+                autoPlay muted loop playsInline
+                className="w-full h-full object-cover"
+                poster="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=85&fit=crop"
+              >
                 <source src="https://videos.pexels.com/video-files/2286949/2286949-hd_1920_1080_24fps.mp4" type="video/mp4" />
               </video>
               <div className="absolute inset-0" style={{
