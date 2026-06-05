@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer, ReactNode } from 'react';
+import { createContext, useContext, useReducer, type ReactNode } from 'react';
 import type { Product, ColorOption } from '../data/products';
 
 export type CartItem = {

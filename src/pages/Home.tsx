@@ -1,8 +1,8 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   motion, useScroll, useTransform, useSpring,
-  useInView, AnimatePresence,
+  useInView,
 } from 'framer-motion';
 import { ArrowRight, ChevronDown, Layers, Zap, Globe } from 'lucide-react';
 import Intro from '../components/Intro';
@@ -105,7 +105,6 @@ export default function Home() {
   const featRef      = useRef<HTMLElement>(null);
   const statementRef = useRef<HTMLElement>(null);
   const catsRef      = useRef<HTMLDivElement>(null);
-  const catsInView   = useInView(catsRef, { once: true, amount: 0.15 });
 
   const { scrollYProgress: heroP } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const { scrollYProgress: stmtP } = useScroll({ target: statementRef, offset: ['start end', 'end start'] });
