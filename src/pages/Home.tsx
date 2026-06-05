@@ -4,6 +4,7 @@ import {
   motion, useScroll, useTransform, useSpring,
   useInView,
 } from 'framer-motion';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { ArrowRight, ChevronDown, Layers, Zap, Globe } from 'lucide-react';
 import Intro from '../components/Intro';
 import PageTransition from '../components/PageTransition';
@@ -69,7 +70,7 @@ function CatCard({ cat, index }: { cat: typeof CATS[0]; index: number }) {
         >
           <motion.span
             className="text-white font-medium px-6 py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(12px)', borderRadius: 980, fontSize: 14, border: '1px solid rgba(255,255,255,0.2)' }}
+            style={{ background: 'rgba(20,20,20,0.85)', borderRadius: 980, fontSize: 14, border: '1px solid rgba(255,255,255,0.2)' }}
           >
             Explorar
           </motion.span>
@@ -84,7 +85,7 @@ function CatCard({ cat, index }: { cat: typeof CATS[0]; index: number }) {
               {cat.label}
             </span>
             <motion.div className="flex items-center justify-center"
-              style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(8px)' }}
+              style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.18)' }}
               whileHover={{ scale: 1.12, background: 'rgba(255,255,255,0.22)' }}
               transition={{ duration: 0.2 }}
             >
@@ -100,6 +101,8 @@ function CatCard({ cat, index }: { cat: typeof CATS[0]; index: number }) {
 // ── Home page ────────────────────────────────────────────────────────────────
 export default function Home() {
   const [introOk, setIntroOk] = useState(() => sessionStorage.getItem('aurum_intro') === '1');
+
+  const isMobile     = useIsMobile();
 
   const heroRef      = useRef<HTMLElement>(null);
   const featRef      = useRef<HTMLElement>(null);
@@ -142,15 +145,25 @@ export default function Home() {
 
           {/* ── 1. HERO — Video ───────────────────────────────── */}
           <section ref={heroRef} className="relative h-screen overflow-hidden flex flex-col justify-center items-center text-center">
-            <motion.div className="absolute inset-0 scale-110" style={{ y: heroImgY }}>
-              <video
-                ref={videoRef}
-                autoPlay muted loop playsInline
-                className="w-full h-full object-cover"
-                poster="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=85&fit=crop"
-              >
-                <source src="https://videos.pexels.com/video-files/2286949/2286949-hd_1920_1080_24fps.mp4" type="video/mp4" />
-              </video>
+            <motion.div
+              className={isMobile ? 'absolute inset-0' : 'absolute inset-0 scale-110'}
+              style={{ y: isMobile ? 0 : heroImgY, willChange: 'transform' }}
+            >
+              {isMobile ? (
+                <img
+                  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80&fit=crop"
+                  className="w-full h-full object-cover" alt=""
+                />
+              ) : (
+                <video
+                  ref={videoRef}
+                  autoPlay muted loop playsInline
+                  className="w-full h-full object-cover"
+                  poster="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=85&fit=crop"
+                >
+                  <source src="https://videos.pexels.com/video-files/2286949/2286949-hd_1920_1080_24fps.mp4" type="video/mp4" />
+                </video>
+              )}
               <div className="absolute inset-0" style={{
                 background: 'linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.75) 100%)'
               }} />
@@ -285,7 +298,7 @@ export default function Home() {
                 alt="" className="w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} />
             </div>
             <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom,rgba(0,0,0,0.3),rgba(0,0,0,0.55))' }} />
-            <motion.div className="relative z-10 text-center px-6" style={{ y: stmtY }}>
+            <motion.div className="relative z-10 text-center px-6" style={{ y: isMobile ? 0 : stmtY }}>
               <motion.h2 className="text-white font-bold leading-none"
                 style={{ fontSize: 'clamp(44px,8vw,100px)', letterSpacing: '-0.03em' }}
                 initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}

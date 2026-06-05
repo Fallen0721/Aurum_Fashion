@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Menu, X } from 'lucide-react';
@@ -23,6 +24,7 @@ export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { count }           = useCart();
+  const isMobile            = useIsMobile();
 
   // En Home: transparent → blur al scrollear. En otras páginas: siempre con fondo.
   useEffect(() => {
@@ -48,7 +50,7 @@ export default function Layout() {
         style={{ height: 52 }}
         animate={{
           backgroundColor: scrolled ? 'rgba(10,10,10,0.88)' : 'rgba(0,0,0,0)',
-          backdropFilter:  scrolled ? 'blur(20px) saturate(180%)' : 'blur(0px)',
+          backdropFilter:  scrolled ? (isMobile ? 'blur(6px)' : 'blur(20px) saturate(180%)') : 'blur(0px)',
           borderBottom:    scrolled ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
         }}
         transition={{ duration: 0.3, ease: EASE }}
@@ -107,7 +109,7 @@ export default function Layout() {
         {menuOpen && (
           <motion.div
             className="fixed inset-0 z-40 flex flex-col justify-center items-center gap-8"
-            style={{ background: 'rgba(0,0,0,0.97)', backdropFilter: 'blur(24px)' }}
+            style={{ background: 'rgba(0,0,0,0.97)' }}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           >
             {NAV.map(({ to, label }, i) => (

@@ -39,7 +39,7 @@ function ProductCard({ p, index, onOpen }: { p: Product; index: number; onOpen: 
         >
           <div
             className="flex items-center gap-2 text-white text-sm font-medium px-4 py-2"
-            style={{ background: 'rgba(255,255,255,0.14)', backdropFilter: 'blur(12px)', borderRadius: 980, border: '1px solid rgba(255,255,255,0.18)' }}
+            style={{ background: 'rgba(20,20,20,0.88)', borderRadius: 980, border: '1px solid rgba(255,255,255,0.18)' }}
           >
             <ShoppingBag size={13} strokeWidth={1.5} /> Ver detalles
           </div>
@@ -56,7 +56,7 @@ function ProductCard({ p, index, onOpen }: { p: Product; index: number; onOpen: 
         {/* Like */}
         <motion.button
           className="absolute top-3 right-3 flex items-center justify-center"
-          style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(0,0,0,0.42)', backdropFilter: 'blur(8px)' }}
+          style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(0,0,0,0.58)' }}
           onClick={(e) => { e.stopPropagation(); setLiked(v => !v); }}
           whileTap={{ scale: 0.82 }}
         >

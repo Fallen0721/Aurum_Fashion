@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { Award, Leaf, Heart } from 'lucide-react';
 
 const EASE = [0.25, 0.46, 0.45, 0.94] as const;
@@ -35,6 +36,7 @@ function StatItem({ value, label, delay }: { value: string; label: string; delay
 }
 
 export default function About() {
+  const isMobile    = useIsMobile();
   const sectionRef  = useRef<HTMLElement>(null);
   const textRef     = useRef<HTMLDivElement>(null);
   const valuesRef   = useRef<HTMLDivElement>(null);
@@ -49,7 +51,10 @@ export default function About() {
 
       {/* ── Hero imagen + overlay ── */}
       <div className="relative h-[70vh] overflow-hidden flex items-center">
-        <motion.div className="absolute inset-0 scale-110" style={{ y: imgY }}>
+        <motion.div
+          className={isMobile ? 'absolute inset-0' : 'absolute inset-0 scale-110'}
+          style={{ y: isMobile ? 0 : imgY, willChange: 'transform' }}
+        >
           <img
             src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&h=900&q=85&fit=crop"
             alt="Taller AURUM"
